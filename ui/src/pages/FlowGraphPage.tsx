@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import { usePipelineContext } from '@/store/pipeline-context'
 import { AgentFlowGraph } from '@/components/flow/AgentFlowGraph'
 import { DetailPanel } from '@/components/detail/DetailPanel'
@@ -17,8 +17,10 @@ import {
   MousePointer2,
   Network,
   PanelRightOpen,
+  RefreshCw,
   Timer,
 } from 'lucide-react'
+import { useGenerateRunMutation } from '@/hooks/use-api'
 
 function formatDuration(ms?: number | null): string {
   if (ms == null) return 'Pending'
@@ -43,6 +45,25 @@ export function FlowGraphPage() {
   const [selectedAgent, setSelectedAgent] = useState<string | null>(null)
   const [sidebarWidth, setSidebarWidth] = useState(420)
   const isResizing = useRef(false)
+
+  const navigate = useNavigate()
+  const generateMutation = useGenerateRunMutation()
+  const [rerunError, setRerunError] = useState<string | null>(null)
+
+  const handleRerun = async () => {
+    if (!run) return
+    setRerunError(null)
+    try {
+      const data = await generateMutation.mutateAsync({
+        topic: run.topic,
+        model: run.model_name || undefined,
+        force: true,
+      })
+      navigate(`/run/${data.run_id}`)
+    } catch (err) {
+      setRerunError(err instanceof Error ? err.message : 'Failed to rerun')
+    }
+  }
 
   const run = runId ? state.runs[runId] : null
   const stages = useMemo(() => run?.pipeline_stages ?? [], [run?.pipeline_stages])
@@ -208,6 +229,23 @@ export function FlowGraphPage() {
                   Run error
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground">{run.error}</p>
+              </div>
+            )}
+
+            {['failed', 'cancelled', 'completed'].includes(run.status) && (
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={handleRerun}
+                  disabled={generateMutation.isPending}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-border/40 bg-card/60 px-3 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-card disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <RefreshCw className={cn('h-3.5 w-3.5', generateMutation.isPending && 'animate-spin')} />
+                  {generateMutation.isPending ? 'Starting…' : 'Rerun'}
+                </button>
+                {rerunError && (
+                  <p className="text-xs text-rose-600 dark:text-rose-400">{rerunError}</p>
+                )}
               </div>
             )}
           </div>

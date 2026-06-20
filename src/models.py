@@ -81,8 +81,8 @@ class KnowledgeBase(BaseModel):
     @model_validator(mode="after")
     def _derive_slug(self) -> "KnowledgeBase":
         if not self.slug:
-            from src.orchestrator import slugify
-            self.slug = slugify(self.title) or slugify(self.topic)
+            from src.slug import slugify
+            self.slug = slugify(self.title if self.title else self.topic)
         return self
 
     @field_validator("sections")

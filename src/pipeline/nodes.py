@@ -21,7 +21,7 @@ _MAX_RETRIES = 1  # only retry transient errors, not timeouts
 _RETRY_DELAY = 2.0
 # Give agents 3× the Ollama request_timeout so the LLM times out first,
 # not the node wrapper. This prevents silent hangs becoming hard failures.
-_AGENT_TIMEOUT = 1200.0  # 20 min ceiling — Ollama's own 300s fires first
+_AGENT_TIMEOUT = 3600.0  # 1 hour ceiling — Ollama's own request_timeout fires first
 
 
 async def _run_with_retry(agent: Agent, ctx: AgentContext) -> Any:

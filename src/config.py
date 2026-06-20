@@ -13,7 +13,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class OllamaConfig(BaseModel):
     base_url: str = "http://localhost:11434"
-    request_timeout: float = 300.0
+    request_timeout: float = 3600.0
     max_retries: int = 3
     keep_alive: int | str | None = None
     num_thread: int | None = None

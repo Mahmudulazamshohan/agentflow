@@ -7,10 +7,18 @@ Full feature details go into memory (mandatory). Output is a compact index only.
 
 ### Phase 0 — Feature Identification (ALWAYS first)
 
+{% if topic.startswith('http://') or topic.startswith('https://') %}
+⚠️ TOPIC IS A URL — follow these steps BEFORE anything else:
+1. Call `fetch_url("{{ topic }}")` immediately to read the full article/page content.
+2. Read the fetched content carefully to understand what the article covers.
+3. Identify 4–6 distinct named features, concepts, or components discussed in the article.
+   - Name each from the actual article content — not generic guesses.
+{% else %}
 Before any search or analysis:
 1. List 4–6 distinct **named features or components** of "{{ topic }}" that each deserve deep investigation.
    - Each must be a concrete, named capability (e.g. "Event Loop", "Connection Pooling") — not generic concepts.
 2. For local/codebase topics: use `list_dir_tree` + `glob_files` to discover actual modules, then name features from what you find.
+{% endif %}
 
 ### Phase 1 — Per-Feature Investigation + Memory Save (MANDATORY)
 
@@ -18,7 +26,11 @@ For EACH feature:
 
 **Investigate:**
 - **Local codebases**: `glob_files`, `grep_code`, `view_file_content` — read actual implementation.
+{% if topic.startswith('http://') or topic.startswith('https://') %}
+- **URL topics**: The article was already fetched in Phase 0. Extract feature details directly from that fetched content. Use `web_search` only if you need supplementary context not in the article.
+{% else %}
 - **Technical topics**: 1-2 `web_search` calls + `fetch_url` on most authoritative URL. Extract: API signatures, config keys, version numbers, code examples, failure modes.
+{% endif %}
 
 **After each feature investigation, IMMEDIATELY call `save_memory`:**
 ```

@@ -6,7 +6,7 @@ provider: ollama          # ollama | openai
 
 ollama:
   base_url: http://localhost:11434
-  request_timeout: 600.0
+  request_timeout: 3600.0
   keep_alive: 30m
 
 # Uncomment to switch to OpenAI-compatible provider:

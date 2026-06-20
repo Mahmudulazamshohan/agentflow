@@ -57,7 +57,7 @@ dmypy.json
 Thumbs.db
 
 # Project-specific
-kb/*.md
+kb/*
 !kb/.gitkeep
 logs/
 *.log
