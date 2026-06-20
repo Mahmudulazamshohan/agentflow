@@ -1,0 +1,60 @@
+// =============================================================================
+// BASE / SCROLLBAR
+// Thin, themed scrollbar for webkit-based browsers.
+// Firefox uses scrollbar-width: thin via the standards track property.
+// =============================================================================
+
+// ── Private mixin (used below — must be declared first) ───────────────────────
+@mixin _scrollbar-custom {
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.25);
+    border-radius: 2px;
+
+    &:hover {
+      background: hsl(var(--muted-foreground) / 0.45);
+    }
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+
+@layer base {
+  // Standards-based (Firefox, future spec)
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border) / 0.6) transparent;
+  }
+
+  // Webkit (Chrome, Safari, Edge)
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border) / 0.6);
+    border-radius: 3px;
+    transition: background 150ms ease;
+
+    &:hover {
+      background: hsl(var(--border));
+    }
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  // ── Utility class for components needing a thinner scroll track ────────────
+  .custom-scrollbar {
+    @include _scrollbar-custom;
+  }
+}

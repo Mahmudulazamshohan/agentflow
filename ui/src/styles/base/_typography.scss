@@ -1,0 +1,74 @@
+// =============================================================================
+// BASE / TYPOGRAPHY
+// Global heading and body text defaults.
+// Font-face declarations go here if self-hosting fonts.
+// =============================================================================
+
+@layer base {
+  // ── Headings ──────────────────────────────────────────────────────────────
+  // Display font with tight tracking for impactful headings
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: clamp(1.875rem, 5vw, 3rem);
+  } // 30–48px
+  h2 {
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+  } // 24–36px
+  h3 {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+  } // 20–28px
+  h4 {
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+  } // 18–22px
+  h5 {
+    font-size: 1rem;
+  }
+  h6 {
+    font-size: 0.875rem;
+  }
+
+  // ── Body ─────────────────────────────────────────────────────────────────
+  p {
+    line-height: 1.65;
+    max-width: 70ch; // optimal reading line length
+  }
+
+  // ── Code ─────────────────────────────────────────────────────────────────
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+
+  // ── Links ─────────────────────────────────────────────────────────────────
+  a {
+    color: hsl(var(--primary));
+    text-underline-offset: 3px;
+    transition:
+      color 150ms ease,
+      opacity 150ms ease;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+
+  // ── Selection ─────────────────────────────────────────────────────────────
+  ::selection {
+    background-color: hsl(var(--primary) / 0.2);
+    color: hsl(var(--foreground));
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "agentflow-workspace",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd ui && npm install",
+    "format:ui": "cd ui && npm run format",
+    "format:python": "ruff format src tests",
+    "format": "npm run format:ui && npm run format:python",
+    "lint:ui": "cd ui && npm run lint",
+    "lint:python": "ruff check src tests",
+    "lint": "npm run lint:ui && npm run lint:python"
+  },
+  "devDependencies": {
+    "prettier": "^3.2.5"
+  }
+}

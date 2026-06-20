@@ -1,0 +1,65 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=agentflow
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d agentflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    ports:
+      - "4000:4000"
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - AGENTFLOW_OLLAMA__BASE_URL=http://host.docker.internal:11434
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@db:5432/agentflow
+      - AGENTFLOW_MEMORY__BACKEND=postgres
+      - AGENTFLOW_MEMORY__EMBEDDING_DIMS=768  # Must match embeddinggemma:latest output dims
+    volumes:
+      - ./src:/app/src:ro
+      - ./agentflow.yaml:/app/agentflow.yaml:ro
+      - ./kb:/app/kb
+      - ./skills:/app/skills:ro
+      - /Users/mahmudulazamshohan/Shohan:/Users/mahmudulazamshohan/Shohan:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8080:5173"
+    volumes:
+      - ./ui:/app
+      - /app/node_modules
+    environment:
+      - VITE_SERVER_URL=http://server:4000
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  db_data:

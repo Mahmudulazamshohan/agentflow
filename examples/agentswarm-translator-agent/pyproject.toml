@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "agentflow-translator-agent"
+version = "0.1.0"
+description = "Example third-party agent for Agentflow"
+requires-python = ">=3.12"
+dependencies = ["agentflow"]
+
+[project.entry-points."agentflow.agents"]
+translator = "agentflow_translator.agent:TranslatorAgent"
+
+[tool.setuptools.packages.find]
+where = ["src"]

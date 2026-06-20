@@ -1,0 +1,23 @@
+# Default pipeline: researcher → synthesizer → critic → writer
+# This documents the standard four-stage pipeline shape.
+# The pipeline is built programmatically in src/pipeline/builder.py
+# using SwarmConfig — this file is the canonical reference spec.
+
+stages:
+  - name: researcher
+    agent: researcher
+    after: __start__
+
+  - name: synthesizer
+    agent: synthesizer
+    after: researcher
+
+  - name: critic
+    agent: critic
+    after: synthesizer
+    on_quality_fail: regenerate_previous
+    retries: 2
+
+  - name: writer
+    agent: writer
+    after: critic_pass

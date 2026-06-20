@@ -1,0 +1,75 @@
+{# required_context: title, topic, generated_at, model, swarm_version, sections, features, metadata_json #}
+---
+title: {{ title }}
+topic: {{ topic }}
+generated_at: {{ generated_at }}
+model: {{ model }}
+swarm_version: {{ swarm_version }}
+---
+
+<!-- Machine-Readable Structured Metadata -->
+<metadata>
+{{ metadata_json }}
+</metadata>
+
+{% for section in sections %}
+## {{ section.title }}: {{ title }}
+
+{{ section.content }}
+
+{% endfor %}
+{% if features %}
+---
+
+## Feature Reference
+
+{% for f in features %}
+### {{ f.name }}
+
+{{ f.description }}
+
+{% if f.internals %}
+#### How It Works
+
+{{ f.internals }}
+
+{% endif %}
+{% if f.use_cases %}
+#### Use Cases
+
+{{ f.use_cases }}
+
+{% endif %}
+{% if f.configuration %}
+#### Configuration
+
+{{ f.configuration }}
+
+{% endif %}
+{% if f.api_reference %}
+#### API Reference
+
+{{ f.api_reference }}
+
+{% endif %}
+{% if f.examples %}
+#### Examples
+
+{{ f.examples }}
+
+{% endif %}
+{% if f.best_practices %}
+#### Best Practices & Gotchas
+
+{{ f.best_practices }}
+
+{% endif %}
+{% if f.related_features %}
+#### Related Features
+
+{{ f.related_features }}
+
+{% endif %}
+---
+{% endfor %}
+{% endif %}

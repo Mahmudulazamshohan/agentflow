@@ -1,0 +1,39 @@
+// =============================================================================
+// UTILITIES / ANIMATIONS
+// CSS class-based animation utilities:
+//  1. withAnimatedMount HOC — data-state driven enter/exit transitions
+//  2. Reduced-motion safety guard
+// =============================================================================
+
+// ── withAnimatedMount HOC ─────────────────────────────────────────────────────
+// The HOC sets data-state="entering|entered|exiting" and applies a JS-driven
+// inline transition. These rules define the start/end visual states.
+
+[data-state='entering'] {
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+}
+
+[data-state='entered'] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+[data-state='exiting'] {
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+}
+
+// ── Reduced motion safety ─────────────────────────────────────────────────────
+// Collapse all transitions/animations to instant when the user has requested
+// reduced motion in their OS accessibility settings.
+// Ref: UI/UX Pro Max §7 — reduced-motion (severity: High)
+
+@media (prefers-reduced-motion: reduce) {
+  [data-state='entering'],
+  [data-state='entered'],
+  [data-state='exiting'] {
+    transition: none !important;
+    animation: none !important;
+  }
+}

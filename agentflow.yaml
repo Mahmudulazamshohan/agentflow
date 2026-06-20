@@ -1,0 +1,94 @@
+# Agentflow — runtime configuration
+# Search order: ./agentflow.yaml → ~/.config/agentflow/config.yaml
+# Env overrides: AGENTFLOW_<KEY>__<NESTED> (e.g. AGENTFLOW_MODEL__NAME=llama3.2:3b)
+
+provider: ollama          # ollama | openai
+
+ollama:
+  base_url: http://localhost:11434
+  request_timeout: 600.0
+  keep_alive: 30m
+
+# Uncomment to switch to OpenAI-compatible provider:
+# provider: openai
+# openai:
+#   api_key: sk-...
+#   base_url: https://api.openai.com/v1
+
+model:
+  # Use qwen3.5:9b-mlx after it finishes pulling; qwen3.5:9b is installed now.
+  name: qwen3.5:9b
+  temperature: 0.25
+  num_predict: 4096
+  num_ctx: 64000
+  max_retries: 0
+
+runtime:
+  max_concurrent_runs: 1      # server queue workers; 1 = run queued jobs one by one
+
+critic:
+  threshold: 0.70         # >= threshold → approved (0.75 default is strict)
+  max_retries: 1
+  on_quality_fail: regenerate_previous   # regenerate_previous | skip | abort
+
+memory:
+  enabled: true
+  backend: memory         # memory (dev) | postgres (production)
+  embedding_model: embeddinggemma:latest
+  # embedding_dims: 768   # Explicit dims for embeddinggemma/nomic-embed-text
+                          # Set this when using postgres backend to avoid schema mismatches.
+                          # Common values: 768 (embeddinggemma, nomic-embed-text),
+                          #                1024 (mxbai-embed-large),
+                          #                1536 (OpenAI text-embedding-3-small/ada-002)
+
+output:
+  dir: ./kb
+  force: false            # true → overwrite existing kb files
+
+# MCP servers — tools auto-register at startup
+# mcp_servers:
+#   filesystem:
+#     transport: stdio
+#     command: npx
+#     args: [-y, "@modelcontextprotocol/server-filesystem", "/tmp"]
+#   weather:
+#     transport: http
+#     url: http://localhost:8080/mcp
+
+agents:
+  researcher:
+    temperature: 0.35
+    num_predict: 4096
+    reasoning: false
+    max_tool_iterations: 10   # balanced for local MLX Ollama performance
+    tools:
+      - web_search
+      - fetch_url_batch
+      - fetch_url_page
+      - save_memory
+      - recall_memory
+      - list_dir_tree
+      - glob_files
+      - grep_code
+      - view_file_content
+
+  critic:
+    enabled: true
+    temperature: 0.1
+    num_predict: 1024
+    max_tool_iterations: 3   # score + compare + done; no deep loops
+    reasoning: false        # disable thinking mode — JSON output must not be buried in <think>
+    tools:
+      - compare_knowledge_bases
+
+  writer:
+    temperature: 0.2
+    num_predict: 8192
+    reasoning: false
+    max_tool_iterations: 30  # enough for recall + section checks + feature checks + final JSON
+    tools:
+      - verify_knowledge_base_json
+      - check_section_depth
+      - check_feature_depth
+      - format_markdown_reference
+      - recall_memory

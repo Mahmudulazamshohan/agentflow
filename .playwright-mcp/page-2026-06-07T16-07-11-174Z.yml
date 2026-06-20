@@ -1,0 +1,181 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - button "AS AgentSwarm" [ref=e5]:
+      - generic [ref=e7]: AS
+      - heading "AgentSwarm" [level=1] [ref=e8]
+    - generic [ref=e9]:
+      - generic [ref=e12]: disconnected
+      - generic [ref=e13]:
+        - button "Switch to Dark Mode" [ref=e14] [cursor=pointer]:
+          - img [ref=e15]
+        - button "New Run" [ref=e17] [cursor=pointer]:
+          - img [ref=e18]
+          - generic [ref=e20]: New Run
+        - generic [ref=e21]: ⌘N
+  - generic [ref=e22]:
+    - complementary [ref=e23]:
+      - navigation [ref=e24]:
+        - link "Dashboard 1" [ref=e25] [cursor=pointer]:
+          - /url: /
+          - img [ref=e26]
+          - generic [ref=e31]: Dashboard
+          - generic [ref=e32]: "1"
+        - link "Knowledge Base" [ref=e33] [cursor=pointer]:
+          - /url: /kb
+          - img [ref=e34]
+          - generic [ref=e36]: Knowledge Base
+        - link "Settings" [ref=e37] [cursor=pointer]:
+          - /url: /settings
+          - img [ref=e38]
+          - generic [ref=e41]: Settings
+      - generic [ref=e45]: disconnected
+    - main [ref=e46]:
+      - generic [ref=e47]:
+        - generic [ref=e48]:
+          - generic [ref=e49]:
+            - generic [ref=e50]:
+              - link "Back to dashboard" [ref=e51] [cursor=pointer]:
+                - /url: /
+                - img [ref=e52]
+              - generic [ref=e54]:
+                - heading "python pytorch" [level=2] [ref=e56]
+                - generic [ref=e57]:
+                  - generic [ref=e58]: 3511bb25915f
+                  - generic [ref=e59]: /
+                  - generic [ref=e60]: qwen3.5:9b
+            - generic [ref=e61]:
+              - generic [ref=e62]:
+                - img [ref=e63]
+                - text: running
+              - generic [ref=e65]:
+                - generic [ref=e66]: "1"
+                - generic [ref=e67]: /
+                - generic [ref=e68]: 2 stages
+              - button "Stop" [ref=e69] [cursor=pointer]:
+                - img [ref=e70]
+                - generic [ref=e72]: Stop
+          - generic [ref=e76]:
+            - generic [ref=e77]:
+              - generic [ref=e79]: researcher
+              - generic [ref=e80]: →
+            - generic [ref=e84]: writer
+        - generic [ref=e85]:
+          - complementary [ref=e86]:
+            - generic [ref=e87]:
+              - generic [ref=e88]:
+                - generic [ref=e89]:
+                  - img [ref=e90]
+                  - text: Running
+                - generic [ref=e92]:
+                  - generic [ref=e93]:
+                    - generic [ref=e94]:
+                      - img [ref=e95]
+                      - text: Stages
+                    - generic [ref=e100]: 1/2
+                  - generic [ref=e101]:
+                    - generic [ref=e102]:
+                      - img [ref=e103]
+                      - text: Duration
+                    - generic [ref=e106]: Pending
+                - generic [ref=e107]:
+                  - generic [ref=e108]:
+                    - img [ref=e109]
+                    - text: 07/06/2026, 22:04:18
+                  - generic "qwen3.5:9b" [ref=e112]
+              - generic [ref=e113]:
+                - generic [ref=e114]:
+                  - heading "Pipeline" [level=3] [ref=e115]
+                  - generic [ref=e116]: Select a stage
+                - generic [ref=e117]:
+                  - button "1 researcher 3 tools · 1m 2s" [ref=e118]:
+                    - generic [ref=e119]: "1"
+                    - generic [ref=e120]:
+                      - generic [ref=e121]: researcher
+                      - generic [ref=e122]: 3 tools · 1m 2s
+                    - img [ref=e123]
+                  - button "2 writer 3 tools · Pending" [ref=e126]:
+                    - generic [ref=e127]: "2"
+                    - generic [ref=e128]:
+                      - generic [ref=e129]: writer
+                      - generic [ref=e130]: 3 tools · Pending
+                    - img [ref=e131]
+          - generic [ref=e133]:
+            - generic [ref=e134]:
+              - generic [ref=e135]:
+                - img [ref=e136]
+                - text: Click a stage to inspect prompts, streaming output, tools, and errors.
+              - button "Hide detail" [ref=e138]:
+                - img [ref=e139]
+                - text: Hide detail
+            - generic [ref=e142]:
+              - application [ref=e145]:
+                - generic [ref=e147]:
+                  - generic:
+                    - generic:
+                      - img:
+                        - group "Edge from researcher to writer" [ref=e148] [cursor=pointer]
+                    - generic:
+                      - group [ref=e151]:
+                        - generic [ref=e152] [cursor=pointer]:
+                          - generic [ref=e156]:
+                            - generic [ref=e157]: researcher
+                            - generic [ref=e158]: "Duration: 1m 2s"
+                            - generic [ref=e159]: Done
+                          - generic [ref=e160]:
+                            - generic [ref=e161]:
+                              - generic [ref=e162]: "Model:"
+                              - generic "qwen3.5:9b" [ref=e163]
+                            - generic [ref=e164]:
+                              - generic [ref=e165]: "Mode:"
+                              - generic [ref=e166]: Standard
+                            - generic [ref=e167]:
+                              - generic [ref=e168]: "Available Tools:"
+                              - generic [ref=e169]:
+                                - generic [ref=e170]: web_search
+                                - generic [ref=e171]: save_memory
+                                - generic [ref=e172]: recall_memory
+                      - group [ref=e174]:
+                        - generic [ref=e175] [cursor=pointer]:
+                          - generic [ref=e177]:
+                            - img [ref=e179]
+                            - generic [ref=e182]:
+                              - generic [ref=e183]: writer
+                              - generic [ref=e184]: Running (6h 51m)
+                          - generic [ref=e189]:
+                            - generic [ref=e190]:
+                              - generic [ref=e191]: "Model:"
+                              - generic "qwen3.5:9b" [ref=e192]
+                            - generic [ref=e193]:
+                              - generic [ref=e194]: "Mode:"
+                              - generic [ref=e195]: Standard
+                            - generic [ref=e196]:
+                              - generic [ref=e197]: "Available Tools:"
+                              - generic [ref=e198]:
+                                - generic [ref=e199]: verify_knowledge_base_json
+                                - generic [ref=e200]: suggest_style_improvements
+                                - generic [ref=e201]: format_markdown_reference
+                - generic "Control Panel" [ref=e203]:
+                  - button "Zoom In" [ref=e204] [cursor=pointer]:
+                    - img [ref=e205]
+                  - button "Zoom Out" [ref=e207] [cursor=pointer]:
+                    - img [ref=e208]
+                  - button "Fit View" [ref=e210] [cursor=pointer]:
+                    - img [ref=e211]
+                  - button "Toggle Interactivity" [ref=e213] [cursor=pointer]:
+                    - img [ref=e214]
+                - img
+              - separator "Resize detail panel" [ref=e217]
+              - generic [ref=e220]:
+                - generic [ref=e223]:
+                  - generic [ref=e224]:
+                    - generic [ref=e225]: W
+                    - generic [ref=e226]:
+                      - heading "writer" [level=3] [ref=e227]
+                      - generic [ref=e229]: active
+                  - button [ref=e230]:
+                    - img [ref=e231]
+                - generic [ref=e236]:
+                  - generic [ref=e238]:
+                    - img [ref=e239]
+                    - heading "Response" [level=4] [ref=e241]
+                  - generic [ref=e249]: Waiting for response…

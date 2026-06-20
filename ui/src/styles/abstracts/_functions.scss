@@ -1,0 +1,47 @@
+// =============================================================================
+// ABSTRACTS / FUNCTIONS
+// Pure SCSS functions — no side effects, no output CSS.
+// =============================================================================
+@use 'sass:math';
+
+// ── rem() ────────────────────────────────────────────────────────────────────
+// Convert a pixel value to rem (assumes 16px root font size).
+//
+// Usage:
+//   padding: rem(24);   → 1.5rem
+//   font-size: rem(12); → 0.75rem
+//
+@function rem($px) {
+  @if math.is-unitless($px) {
+    @return math.div($px, 16) * 1rem;
+  }
+  @return math.div(math.div($px, $px * 0 + 1), 16) * 1rem;
+}
+
+// ── em() ─────────────────────────────────────────────────────────────────────
+// Convert pixels to em relative to a given context.
+//
+// Usage:
+//   font-size: em(14, 16); → 0.875em
+//
+@function em($px, $context: 16) {
+  @return math.div($px, $context) * 1em;
+}
+
+// ── clamp-fluid() ─────────────────────────────────────────────────────────────
+// Fluid typography / spacing between two viewport widths.
+//
+// Usage:
+//   font-size: clamp-fluid(14, 18, 375, 1440);
+//
+@function clamp-fluid($min-size, $max-size, $min-vw: 375, $max-vw: 1440) {
+  $slope: math.div($max-size - $min-size, $max-vw - $min-vw);
+  $intercept: $min-size - ($slope * $min-vw);
+
+  @return clamp(#{rem($min-size)}, #{rem($intercept)} + #{($slope * 100) + vw}, #{rem($max-size)});
+}
+
+// ── strip-unit() ─────────────────────────────────────────────────────────────
+@function strip-unit($value) {
+  @return math.div($value, ($value * 0 + 1));
+}

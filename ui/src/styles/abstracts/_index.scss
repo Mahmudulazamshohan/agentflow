@@ -1,0 +1,9 @@
+// =============================================================================
+// ABSTRACTS / INDEX
+// Barrel file — forward all abstracts so consumers can:
+//   @use '../abstracts' as a;  or  @use 'styles/abstracts';
+// =============================================================================
+
+@forward 'variables';
+@forward 'functions';
+@forward 'mixins';

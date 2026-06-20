@@ -1,0 +1,456 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - button "AS Agentflow" [ref=e5]:
+      - generic [ref=e7]: AS
+      - heading "Agentflow" [level=1] [ref=e8]
+    - generic [ref=e9]:
+      - generic [ref=e12]: connected
+      - generic [ref=e13]:
+        - button "Switch to Dark Mode" [ref=e14] [cursor=pointer]:
+          - img [ref=e15]
+        - button "New Run" [ref=e17] [cursor=pointer]:
+          - img [ref=e18]
+          - generic [ref=e20]: New Run
+        - generic [ref=e21]: ⌘N
+  - generic [ref=e22]:
+    - complementary [ref=e23]:
+      - navigation [ref=e24]:
+        - link "Dashboard 1" [ref=e50] [cursor=pointer]:
+          - /url: /
+          - img [ref=e26]
+          - generic [ref=e31]: Dashboard
+          - generic [ref=e51]: "1"
+        - link "Knowledge Base" [ref=e32] [cursor=pointer]:
+          - /url: /kb
+          - img [ref=e33]
+          - generic [ref=e35]: Knowledge Base
+        - link "Settings" [ref=e36] [cursor=pointer]:
+          - /url: /settings
+          - img [ref=e37]
+          - generic [ref=e40]: Settings
+      - generic [ref=e44]: connected
+    - main [ref=e45]:
+      - generic [ref=e46]:
+        - generic [ref=e52]:
+          - generic [ref=e53]:
+            - generic [ref=e54]:
+              - link "Back to dashboard" [ref=e55] [cursor=pointer]:
+                - /url: /
+                - img [ref=e56]
+              - generic [ref=e58]:
+                - heading "analysis https://bullmq.io/" [level=2] [ref=e60]
+                - generic [ref=e61]:
+                  - generic [ref=e62]: 96eb5095f0d5
+                  - generic [ref=e63]: /
+                  - generic [ref=e64]: gemma4:12b
+            - generic [ref=e65]:
+              - generic [ref=e66]:
+                - img [ref=e67]
+                - text: running
+              - generic [ref=e69]:
+                - generic [ref=e70]: "1"
+                - generic [ref=e71]: /
+                - generic [ref=e72]: 3 stages
+              - button "Stop" [ref=e73] [cursor=pointer]:
+                - img [ref=e74]
+                - generic [ref=e76]: Stop
+          - generic [ref=e80]:
+            - generic [ref=e81]:
+              - generic [ref=e83]: researcher
+              - generic [ref=e84]: →
+            - generic [ref=e85]:
+              - generic [ref=e88]: writer
+              - generic [ref=e89]: →
+            - generic [ref=e92]: critic
+        - generic [ref=e93]:
+          - complementary [ref=e94]:
+            - generic [ref=e95]:
+              - generic [ref=e96]:
+                - 'generic "Status: Running" [ref=e97]': Running
+                - generic [ref=e99]:
+                  - generic [ref=e100]:
+                    - generic [ref=e101]:
+                      - img [ref=e102]
+                      - text: Stages
+                    - generic [ref=e107]: 1/3
+                  - generic [ref=e108]:
+                    - generic [ref=e109]:
+                      - img [ref=e110]
+                      - text: Duration
+                    - generic [ref=e113]: Pending
+                - generic [ref=e114]:
+                  - generic [ref=e115]:
+                    - img [ref=e116]
+                    - text: 15/06/2026, 00:21:58
+                  - generic [ref=e120]: gemma4:12b
+              - generic [ref=e121]:
+                - generic [ref=e122]:
+                  - heading "Pipeline" [level=3] [ref=e123]
+                  - generic [ref=e124]: Select a stage
+                - generic [ref=e125]:
+                  - 'button "1 researcher 12 tools · 5m 1s Status: Completed" [active] [ref=e126]':
+                    - generic [ref=e127]: "1"
+                    - generic [ref=e128]:
+                      - generic [ref=e129]: researcher
+                      - generic [ref=e130]: 12 tools · 5m 1s
+                    - 'generic "Status: Completed" [ref=e131]': Completed
+                  - 'button "2 writer 6 tools · Pending Status: Active" [ref=e133]':
+                    - generic [ref=e134]: "2"
+                    - generic [ref=e135]:
+                      - generic [ref=e136]: writer
+                      - generic [ref=e137]: 6 tools · Pending
+                    - 'generic "Status: Active" [ref=e138]': Active
+                  - 'button "3 critic No tools · Pending Status: Idle" [ref=e140]':
+                    - generic [ref=e141]: "3"
+                    - generic [ref=e142]:
+                      - generic [ref=e143]: critic
+                      - generic [ref=e144]: No tools · Pending
+                    - 'generic "Status: Idle" [ref=e145]': Idle
+          - generic [ref=e147]:
+            - generic [ref=e148]:
+              - generic [ref=e149]:
+                - img [ref=e150]
+                - text: Click a stage to inspect prompts, streaming output, tools, and errors.
+              - button "Hide detail" [ref=e323]:
+                - img [ref=e324]
+                - text: Hide detail
+            - generic [ref=e152]:
+              - application [ref=e155]:
+                - generic [ref=e157]:
+                  - generic:
+                    - generic:
+                      - img
+                    - generic:
+                      - generic [ref=e177] [cursor=pointer]:
+                        - generic [ref=e178]:
+                          - img [ref=e181]
+                          - generic [ref=e184]:
+                            - generic [ref=e185]:
+                              - heading "researcher" [level=3] [ref=e186]
+                              - generic [ref=e187]: 1/3
+                            - generic [ref=e189]:
+                              - img [ref=e190]
+                              - text: 5m 1s
+                        - generic [ref=e194]:
+                          - generic [ref=e195]:
+                            - img [ref=e196]
+                            - generic "gemma4:12b" [ref=e199]
+                          - generic [ref=e200]:
+                            - img [ref=e201]
+                            - generic [ref=e209]: Standard
+                          - generic [ref=e210]:
+                            - img [ref=e211]
+                            - generic [ref=e213]:
+                              - generic "web_search" [ref=e214]
+                              - generic "fetch_url" [ref=e215]
+                              - generic "fetch_url_batch" [ref=e216]
+                              - generic [ref=e217]: "+9"
+                        - generic [ref=e218]:
+                          - img [ref=e219]
+                          - generic [ref=e221]: Complete
+                          - generic [ref=e222]: 5m 1s
+                      - generic [ref=e229] [cursor=pointer]:
+                        - generic [ref=e230]:
+                          - img [ref=e233]
+                          - generic [ref=e237]:
+                            - generic [ref=e238]:
+                              - heading "writer" [level=3] [ref=e239]
+                              - generic [ref=e240]: 2/3
+                            - generic [ref=e242]:
+                              - img [ref=e243]
+                              - generic [ref=e246]: 27s
+                        - generic [ref=e248]:
+                          - generic [ref=e249]:
+                            - img [ref=e250]
+                            - generic "gemma4:12b" [ref=e253]
+                          - generic [ref=e254]:
+                            - img [ref=e255]
+                            - generic [ref=e263]: Standard
+                          - generic [ref=e264]:
+                            - img [ref=e265]
+                            - generic [ref=e267]:
+                              - generic "verify_knowledge_base_json" [ref=e268]
+                              - generic "check_section_depth" [ref=e269]
+                              - generic "check_feature_depth" [ref=e270]
+                              - generic [ref=e271]: "+3"
+                      - generic [ref=e280] [cursor=pointer]:
+                        - generic [ref=e285]:
+                          - generic [ref=e286]:
+                            - heading "critic" [level=3] [ref=e287]
+                            - generic [ref=e288]: 3/3
+                          - generic [ref=e290]: Waiting…
+                        - generic [ref=e292]:
+                          - generic [ref=e293]:
+                            - img [ref=e294]
+                            - generic "gemma4:12b" [ref=e297]
+                          - generic [ref=e298]:
+                            - img [ref=e299]
+                            - generic [ref=e307]: Standard
+                - generic "Control Panel" [ref=e309]:
+                  - button "Zoom In" [ref=e310] [cursor=pointer]:
+                    - img [ref=e311]
+                  - button "Zoom Out" [ref=e313] [cursor=pointer]:
+                    - img [ref=e314]
+                  - button "Fit View" [ref=e316] [cursor=pointer]:
+                    - img [ref=e317]
+                  - button "Toggle Interactivity" [ref=e319] [cursor=pointer]:
+                    - img [ref=e320]
+                - img
+                - img
+              - separator "Resize detail panel" [ref=e327]
+              - generic [ref=e330]:
+                - generic [ref=e333]:
+                  - generic [ref=e334]:
+                    - generic [ref=e335]: R
+                    - generic [ref=e336]:
+                      - heading "researcher" [level=3] [ref=e337]
+                      - generic [ref=e338]:
+                        - generic [ref=e339]: completed
+                        - generic [ref=e340]: · 301.4s
+                  - button [ref=e341]:
+                    - img [ref=e342]
+                - generic [ref=e346]:
+                  - generic [ref=e347]:
+                    - generic [ref=e348]:
+                      - generic [ref=e349]:
+                        - img [ref=e350]
+                        - heading "Stream" [level=4] [ref=e352]
+                      - button "Copy Response" [ref=e353]:
+                        - img [ref=e354]
+                        - generic [ref=e357]: Copy Response
+                    - generic [ref=e358]:
+                      - button "Response 8" [ref=e359]:
+                        - img [ref=e360]
+                        - generic [ref=e362]: Response
+                        - generic [ref=e363]: "8"
+                      - button "Tools 7" [ref=e364]:
+                        - img [ref=e365]
+                        - generic [ref=e367]: Tools
+                        - generic [ref=e368]: "7"
+                      - button "Thinking" [disabled] [ref=e369]:
+                        - img [ref=e370]
+                        - generic [ref=e382]: Thinking
+                    - generic [ref=e384]:
+                      - 'button "Web Search web_search query: BullMQ features architecture Redis connection management job lifecycle" [ref=e386]':
+                        - img [ref=e388]
+                        - generic [ref=e391]:
+                          - generic [ref=e392]:
+                            - generic [ref=e393]: Web Search
+                            - generic [ref=e394]: web_search
+                            - img [ref=e395]
+                          - generic [ref=e398]: "query: BullMQ features architecture Redis connection management job lifecycle"
+                        - img [ref=e399]
+                      - 'button "Save Memory save_memory content: ### Feature: Job Lifecycle & State Machine\\n**Description**: \\nBullMQ implements …" [ref=e402]':
+                        - img [ref=e404]
+                        - generic [ref=e408]:
+                          - generic [ref=e409]:
+                            - generic [ref=e410]: Save Memory
+                            - generic [ref=e411]: save_memory
+                            - img [ref=e412]
+                          - generic [ref=e415]: "content: ### Feature: Job Lifecycle & State Machine\\n**Description**: \\nBullMQ implements …"
+                        - img [ref=e416]
+                      - 'button "Save Memory save_memory content: ### Feature: Redis Connection Management & Persistence\\n**Description**: \\nBullMQ…" [ref=e419]':
+                        - img [ref=e421]
+                        - generic [ref=e425]:
+                          - generic [ref=e426]:
+                            - generic [ref=e427]: Save Memory
+                            - generic [ref=e428]: save_memory
+                            - img [ref=e429]
+                          - generic [ref=e432]: "content: ### Feature: Redis Connection Management & Persistence\\n**Description**: \\nBullMQ…"
+                        - img [ref=e433]
+                      - 'button "Save Memory save_memory content: ### Feature: Flow (Job Graphs/DAGs)\\n**Description**: \\nBullMQ\\s Flow feature all…" [ref=e436]':
+                        - img [ref=e438]
+                        - generic [ref=e442]:
+                          - generic [ref=e443]:
+                            - generic [ref=e444]: Save Memory
+                            - generic [ref=e445]: save_memory
+                            - img [ref=e446]
+                          - generic [ref=e449]: "content: ### Feature: Flow (Job Graphs/DAGs)\\n**Description**: \\nBullMQ\\s Flow feature all…"
+                        - img [ref=e450]
+                      - 'button "Save Memory save_memory content: ### Feature: Proactive Monitoring & Events\\n**Description**: \\nBullMQ provides a …" [ref=e453]':
+                        - img [ref=e455]
+                        - generic [ref=e459]:
+                          - generic [ref=e460]:
+                            - generic [ref=e461]: Save Memory
+                            - generic [ref=e462]: save_memory
+                            - img [ref=e463]
+                          - generic [ref=e466]: "content: ### Feature: Proactive Monitoring & Events\\n**Description**: \\nBullMQ provides a …"
+                        - img [ref=e467]
+                      - 'button "Web Search web_search query: BullMQ vs Bee-Queue vs RabbitMQ comparison pros cons" [ref=e470]':
+                        - img [ref=e472]
+                        - generic [ref=e475]:
+                          - generic [ref=e476]:
+                            - generic [ref=e477]: Web Search
+                            - generic [ref=e478]: web_search
+                            - img [ref=e479]
+                          - generic [ref=e482]: "query: BullMQ vs Bee-Queue vs RabbitMQ comparison pros cons"
+                        - img [ref=e483]
+                      - 'button "Save Memory save_memory content: ### Cross-Cutting Research: Alternatives & Comparison\\n**Comparison Analysis**: \\…" [ref=e486]':
+                        - img [ref=e488]
+                        - generic [ref=e492]:
+                          - generic [ref=e493]:
+                            - generic [ref=e494]: Save Memory
+                            - generic [ref=e495]: save_memory
+                            - img [ref=e496]
+                          - generic [ref=e499]: "content: ### Cross-Cutting Research: Alternatives & Comparison\\n**Comparison Analysis**: \\…"
+                        - img [ref=e500]
+                      - generic [ref=e503]:
+                        - heading "Analysis of BullMQ (https://bullmq.io/)" [level=2] [ref=e504]:
+                          - text: Analysis of BullMQ (
+                          - link "https://bullmq.io/" [ref=e505] [cursor=pointer]:
+                            - /url: https://bullmq.io/
+                          - text: )
+                        - heading "Identified Features" [level=3] [ref=e506]
+                        - list [ref=e507]:
+                          - listitem [ref=e508]:
+                            - strong [ref=e509]: Job Lifecycle & State Machine
+                            - text: — Manages the progression of jobs through states like 'waiting', 'delayed', 'active', and 'failed'.
+                          - listitem [ref=e510]:
+                            - strong [ref=e511]: Redis Connection Management
+                            - text: — Handles robust connection pooling, heartbeats, and atomic operations via Lua scripts.
+                          - listitem [ref=e512]:
+                            - strong [ref=e513]: Flow (DAG Support)
+                            - text: — Enables complex job graphs where children must complete before parents proceed.
+                          - listitem [ref=e514]:
+                            - strong [ref=e515]: Proactive Monitoring & Events
+                            - text: — Provides a Pub/Sub-based system for real-time progress tracking and lifecycle alerts.
+                        - heading "Feature Summaries" [level=3] [ref=e516]
+                        - 'heading "Feature: Job Lifecycle & State Machine" [level=4] [ref=e517]'
+                        - paragraph [ref=e518]:
+                          - strong [ref=e519]: What
+                          - text: ": A robust state machine ensuring jobs move through defined phases (waiting, delayed, active, completed, failed). It provides built-in support for retries with exponential backoff."
+                          - strong [ref=e520]: Key Config
+                          - text: ":"
+                          - code [ref=e521]: "`attempts`"
+                          - text: (max retries),
+                          - code [ref=e522]: "`backoff`"
+                          - text: (retry delay strategy),
+                          - code [ref=e523]: "`delay`"
+                          - text: (initial wait),
+                          - code [ref=e524]: "`removeOnComplete`"
+                          - text: .
+                          - strong [ref=e525]: Key API
+                          - text: ":"
+                          - code [ref=e526]: "`Queue.add(name, data, options)`"
+                          - text: ","
+                          - code [ref=e527]: "`Worker.process(job)`"
+                          - text: .
+                          - strong [ref=e528]: Critical Gotcha
+                          - text: ": High retry counts without sufficient backoff can cause \"thundering herd\" issues on downstream services."
+                        - 'heading "Feature: Redis Connection Management" [level=4] [ref=e529]'
+                        - paragraph [ref=e530]:
+                          - strong [ref=e531]: What
+                          - text: ": A managed layer for stable Redis connectivity, utilizing separate pools for different operation types to prevent blocking and ensure high availability."
+                          - strong [ref=e532]: Key Config
+                          - text: ":"
+                          - code [ref=e533]: "`connection`"
+                          - text: (string/object),
+                          - code [ref=e534]: "`maxConnections`"
+                          - text: ","
+                          - code [ref=e535]: "`persistent`"
+                          - text: .
+                          - strong [ref=e536]: Key API
+                          - text: ":"
+                          - code [ref=e537]: "`RedisConnection`"
+                          - text: (Internal class),
+                          - code [ref=e538]: "`Worker(name, processFunction, workerOptions)`"
+                          - text: .
+                          - strong [ref=e539]: Critical Gotcha
+                          - text: ": Sharing a single non-pooled connection for both high-frequency polling and long-running commands can stall the event loop."
+                        - 'heading "Feature: Flow (DAG Support)" [level=4] [ref=e540]'
+                        - paragraph [ref=e541]:
+                          - strong [ref=e542]: What
+                          - text: ": Allows defining Directed Acyclic Graphs (DAGs) where jobs have complex dependencies, enabling multi-step workflows like \"Wait for all sub-tasks before finishing.\""
+                          - strong [ref=e543]: Key Config
+                          - text: ":"
+                          - code [ref=e544]: "`flow`"
+                          - text: (object definition),
+                          - code [ref=e545]: "`parentDependencies`"
+                          - text: .
+                          - strong [ref=e546]: Key API
+                          - text: ":"
+                          - code [ref=e547]: "`Flow(name, ...)`"
+                          - text: class.
+                          - strong [ref=e548]: Critical Gotcha
+                          - text: ": Circular dependencies in the flow graph will cause initialization errors or infinite loops."
+                        - 'heading "Feature: Proactive Monitoring & Events" [level=4] [ref=e549]'
+                        - paragraph [ref=e550]:
+                          - strong [ref=e551]: What
+                          - text: ": A Pub/Sub-based system that broadcasts real-time updates (progress, completion, failure) to listeners without impacting worker performance."
+                          - strong [ref=e552]: Key Config
+                          - text: ":"
+                          - code [ref=e553]: "`maxListeners`"
+                          - text: ","
+                          - code [ref=e554]: "`active_jobs_timeout`"
+                          - text: .
+                          - strong [ref=e555]: Key API
+                          - text: ":"
+                          - code [ref=e556]: "`QueueEvents`"
+                          - text: class,
+                          - code [ref=e557]: "`job.updateProgress(value)`"
+                          - text: .
+                          - strong [ref=e558]: Critical Gotha
+                          - text: ": High-frequency progress updates can saturate Redis Pub/Sub channels if not throttled properly."
+                        - separator [ref=e559]
+                        - heading "Architecture & Terminology" [level=3] [ref=e560]
+                        - paragraph [ref=e561]:
+                          - text: BullMQ is built on top of
+                          - strong [ref=e562]: Redis
+                          - text: ", utilizing its performance for high-throughput job management. It moves away from simple \"fire-and-forget\" patterns by using"
+                          - strong [ref=e563]: Lua scripts
+                          - text: to ensure atomicity during state transitions (e.g., moving a job from 'waiting' to 'active').
+                        - paragraph [ref=e564]: "Key architectural pillars include:"
+                        - list [ref=e565]:
+                          - listitem [ref=e566]:
+                            - strong [ref=e567]: Atoms
+                            - text: ": Using Lua ensures that multiple workers cannot pick up the same job simultaneously."
+                          - listitem [ref=e568]:
+                            - strong [ref=e569]: Persistence
+                            - text: ": Unlike standard Redis Pub/Sub, BullMQ stores job data in Lists and Sets, ensuring jobs are not lost if a worker crashes."
+                          - listitem [ref=e570]:
+                            - strong [ref=e571]: Decoupling
+                            - text: ": The"
+                            - code [ref=e572]: "`Queue`"
+                            - text: (producer) and
+                            - code [ref=e573]: "`Worker`"
+                            - text: (consumer) are decoupled via Redis, allowing independent scaling of the two components.
+                        - heading "References" [level=3] [ref=e574]
+                        - list [ref=e575]:
+                          - listitem [ref=e576]:
+                            - link "BullMQ Official Site" [ref=e577] [cursor=pointer]:
+                              - /url: https://bullmq.io/
+                          - listitem [ref=e578]:
+                            - link "Architecture Overview" [ref=e579] [cursor=pointer]:
+                              - /url: https://docs.bullmq.io/guide/architecture
+                          - listitem [ref=e580]:
+                            - link "Redis Connection Management Documentation" [ref=e581] [cursor=pointer]:
+                              - /url: https://deepwiki.com/taskforcesh/bullmq/3.5-redis-connection-management
+                          - listitem [ref=e582]:
+                            - 'link "Comparison: BullMQ vs RabbitMQ" [ref=e583] [cursor=pointer]':
+                              - /url: https://medium.com/@vetonkaso/bullmq-vs-rabbitmq-choosing-the-right-queue-system-for-your-backend-cbe4d4f6f7a5
+                          - listitem [ref=e584]:
+                            - link "BullMQ vs Bee-Queue Analysis" [ref=e585] [cursor=pointer]:
+                              - /url: https://www.pkgpulse.com/guides/bullmq-vs-bee-queue-vs-pg-boss-job-queues-nodejs-2026
+                        - heading "Metadata & Dependencies" [level=3] [ref=e586]
+                        - paragraph [ref=e587]:
+                          - strong [ref=e588]: Category
+                          - text: ": Distributed Task Queue / Message Broker Wrapper"
+                          - strong [ref=e589]: Package Dependencies
+                          - text: ":"
+                          - code [ref=e590]: "`ioredis`"
+                          - text: (or similar),
+                          - code [ref=e591]: "`lua`"
+                          - text: ","
+                          - code [ref=e592]: "`typescript`"
+                          - text: .
+                          - strong [ref=e593]: Version Info
+                          - text: ": Current stable release supports advanced features like Flow and Proactive Monitoring."
+                  - generic [ref=e594]:
+                    - generic [ref=e595]:
+                      - generic [ref=e596]:
+                        - img [ref=e597]
+                        - heading "Output" [level=4] [ref=e600]
+                      - button "Copy Output" [ref=e601]:
+                        - img [ref=e602]
+                        - generic [ref=e605]: Copy Output
+                    - generic [ref=e607]: "## Analysis of BullMQ (https://bullmq.io/) ### Identified Features 1. **Job Lifecycle & State Machine** — Manages the progression of jobs through states like 'waiting', 'delayed', 'active', and 'failed'. 2. **Redis Connection Management** — Handles robust connection pooling, heartbeats, and atomic operations via Lua scripts. 3. **Flow (DAG Support)** — Enables complex job graphs where children must complete before parents proceed. 4. **Proactive Monitoring & Events** — Provides a Pub/Sub-based system for real-time progress tracking and lifecycle alerts. ### Feature Summaries #### Feature: Job Lifecycle & State Machine **What**: A robust state machine ensuring jobs move through defined phases (waiting, delayed, active, completed, failed). It provides built-in support for retries with exponential backoff. **Key Config**: `attempts` (max retries), `backoff` (retry delay strategy), `delay` (initial wait), `removeOnComplete`. **Key API**: `Queue.add(name, data, options)`, `Worker.process(job)`. **Critical Gotcha**: High retry counts without sufficient backoff can cause \"thundering herd\" issues on downstream services. #### Feature: Redis Connection Management **What**: A managed layer for stable Redis connectivity, utilizing separate pools for different operation types to prevent blocking and ensure high availability. **Key Config**: `connection` (string/object), `maxConnections`, `persistent`. **Key API**: `RedisConnection` (Internal class), `Worker(name, processFunction, workerOptions)`. **Critical Gotcha**: Sharing a single non-pooled connection for both high-frequency polling and long-running commands can stall the event loop. #### Feature: Flow (DAG Support) **What**: Allows defining Directed Acyclic Graphs (DAGs) where jobs have complex dependencies, enabling multi-step workflows like \"Wait for all sub-tasks before finishing.\" **Key Config**: `flow` (object definition), `parentDependencies`. **Key API**: `Flow(name, ...)` class. **Critical Gotcha**: Circular de"

@@ -1,0 +1,45 @@
+// =============================================================================
+// THEMES / TOKENS  — Light mode CSS custom properties
+// All values use HSL channels (no hsl() wrapper) so Tailwind opacity
+// modifiers like bg-primary/50 work correctly via hsl(var(--primary) / 0.5).
+// =============================================================================
+
+@layer base {
+  :root {
+    // ── Surfaces ─────────────────────────────────────────────────
+    --background: 240 25% 98%;
+    --foreground: 240 10% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 4.9%;
+
+    // ── Brand ────────────────────────────────────────────────────
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    // ── Supporting ───────────────────────────────────────────────
+    --secondary: 240 5.9% 90%;
+    --secondary-foreground: 240 10% 4.9%;
+
+    --muted: 240 5.9% 94%;
+    --muted-foreground: 240 4% 45%;
+
+    --accent: 240 5.9% 90%;
+    --accent-foreground: 240 10% 4.9%;
+
+    // ── State ────────────────────────────────────────────────────
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    // ── Form ─────────────────────────────────────────────────────
+    --border: 240 5.9% 88%;
+    --input: 240 5.9% 88%;
+    --ring: 262 83% 58%;
+
+    // ── Shape ────────────────────────────────────────────────────
+    --radius: 0.75rem;
+  }
+}

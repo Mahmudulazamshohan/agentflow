@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260">
+  <defs>
+    <style>
+      @keyframes flow {
+        from { stroke-dashoffset: 12; }
+        to   { stroke-dashoffset: 0;  }
+      }
+      @keyframes flow-ret {
+        from { stroke-dashoffset: 26; }
+        to   { stroke-dashoffset: 0;  }
+      }
+      @keyframes node-pulse {
+        0%, 100% { opacity: 1; }
+        50%      { opacity: 0.75; }
+      }
+      @keyframes writer-glow {
+        0%, 100% { filter: drop-shadow(0 0 4px #3fb95066); }
+        50%      { filter: drop-shadow(0 0 10px #3fb950cc); }
+      }
+      .fwd {
+        fill: none;
+        stroke: #58a6ff;
+        stroke-width: 2;
+        stroke-dasharray: 6 4;
+        animation: flow 0.75s linear infinite;
+      }
+      .ret {
+        fill: none;
+        stroke: #f85149;
+        stroke-width: 2;
+        stroke-dasharray: 8 5;
+        animation: flow-ret 1s linear infinite;
+      }
+      .opt-node { animation: node-pulse 3s ease-in-out infinite; }
+      .writer-node { animation: writer-glow 2.5s ease-in-out infinite; }
+    </style>
+
+    <marker id="fwd-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#58a6ff"/>
+    </marker>
+    <marker id="ret-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#f85149"/>
+    </marker>
+
+    <!-- glow filters -->
+    <filter id="blue-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="green-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- ── background ── -->
+  <rect width="820" height="260" fill="#0d1117" rx="12"/>
+
+  <!-- ── subtle grid ── -->
+  <g stroke="#161b22" stroke-width="1">
+    <line x1="0" y1="40"  x2="820" y2="40"/>
+    <line x1="0" y1="80"  x2="820" y2="80"/>
+    <line x1="0" y1="140" x2="820" y2="140"/>
+    <line x1="0" y1="180" x2="820" y2="180"/>
+    <line x1="0" y1="220" x2="820" y2="220"/>
+  </g>
+
+  <!-- ── title ── -->
+  <text x="410" y="28" text-anchor="middle" fill="#58a6ff" font-family="monospace" font-size="12" letter-spacing="2" opacity="0.7">AGENTFLOW · PIPELINE</text>
+
+  <!-- ══════════════════════════════
+       FORWARD EDGES
+       ══════════════════════════════ -->
+
+  <!-- START → Researcher -->
+  <path class="fwd" d="M80,110 L118,110" marker-end="url(#fwd-arrow)"/>
+
+  <!-- Researcher → Writer -->
+  <path class="fwd" d="M250,110 L318,110" marker-end="url(#fwd-arrow)" style="animation-delay:-0.25s"/>
+
+  <!-- Writer → Critic -->
+  <path class="fwd" d="M430,110 L508,110" marker-end="url(#fwd-arrow)" style="animation-delay:-0.5s"/>
+
+  <!-- Critic → END -->
+  <path class="fwd" d="M620,110 L696,110" marker-end="url(#fwd-arrow)" style="animation-delay:-0.1s"/>
+
+  <!-- ══════════════════════════════
+       RETRY EDGE  Critic → Writer
+       ══════════════════════════════ -->
+  <path class="ret" d="M565,142 C565,200 375,200 375,142" marker-end="url(#ret-arrow)"/>
+
+  <!-- retry label -->
+  <text x="470" y="222" text-anchor="middle" fill="#f85149" font-family="monospace" font-size="10" opacity="0.9">score &lt; threshold · retries remain</text>
+
+  <!-- ══════════════════════════════
+       NODES
+       ══════════════════════════════ -->
+
+  <!-- START -->
+  <circle cx="54" cy="110" r="28" fill="#0d1117" stroke="#58a6ff" stroke-width="2" filter="url(#blue-glow)"/>
+  <text x="54" y="106" text-anchor="middle" fill="#c9d1d9" font-family="monospace" font-size="9" font-weight="bold">START</text>
+  <circle cx="54" cy="110" r="4" fill="#58a6ff" opacity="0.8">
+    <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Researcher (optional — dashed) -->
+  <g class="opt-node">
+    <rect x="118" y="82" width="132" height="56" rx="8"
+          fill="#0d1117" stroke="#58a6ff" stroke-width="1.5" stroke-dasharray="7 3"/>
+    <text x="184" y="105" text-anchor="middle" fill="#c9d1d9" font-family="monospace" font-size="12" font-weight="bold">Researcher</text>
+    <text x="184" y="124" text-anchor="middle" fill="#58a6ff" font-family="monospace" font-size="9" opacity="0.7">optional</text>
+  </g>
+
+  <!-- Writer (mandatory — green, always glowing) -->
+  <g class="writer-node">
+    <rect x="318" y="82" width="112" height="56" rx="8"
+          fill="#0d2010" stroke="#3fb950" stroke-width="2.5"/>
+    <text x="374" y="105" text-anchor="middle" fill="#c9d1d9" font-family="monospace" font-size="12" font-weight="bold">Writer</text>
+    <text x="374" y="124" text-anchor="middle" fill="#3fb950" font-family="monospace" font-size="9">mandatory</text>
+  </g>
+
+  <!-- Critic (optional — dashed) -->
+  <g class="opt-node" style="animation-delay:-1.5s">
+    <rect x="508" y="82" width="112" height="56" rx="8"
+          fill="#0d1117" stroke="#58a6ff" stroke-width="1.5" stroke-dasharray="7 3"/>
+    <text x="564" y="105" text-anchor="middle" fill="#c9d1d9" font-family="monospace" font-size="12" font-weight="bold">Critic</text>
+    <text x="564" y="124" text-anchor="middle" fill="#58a6ff" font-family="monospace" font-size="9" opacity="0.7">optional</text>
+  </g>
+
+  <!-- END -->
+  <circle cx="724" cy="110" r="28" fill="#0d1117" stroke="#58a6ff" stroke-width="2" filter="url(#blue-glow)"/>
+  <text x="724" y="106" text-anchor="middle" fill="#c9d1d9" font-family="monospace" font-size="9" font-weight="bold">END</text>
+  <circle cx="724" cy="110" r="4" fill="#58a6ff" opacity="0.8">
+    <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- ── legend ── -->
+  <g transform="translate(30,248)">
+    <line x1="0" y1="0" x2="18" y2="0" stroke="#3fb950" stroke-width="2"/>
+    <text x="22" y="4" fill="#8b949e" font-family="monospace" font-size="9">mandatory</text>
+    <line x1="90" y1="0" x2="108" y2="0" stroke="#58a6ff" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="112" y="4" fill="#8b949e" font-family="monospace" font-size="9">optional</text>
+    <line x1="170" y1="0" x2="188" y2="0" stroke="#f85149" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="192" y="4" fill="#8b949e" font-family="monospace" font-size="9">retry loop</text>
+  </g>
+</svg>

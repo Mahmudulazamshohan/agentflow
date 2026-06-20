@@ -1,0 +1,41 @@
+// =============================================================================
+// MAIN.SCSS — Agentflow UI stylesheet entry point
+//
+// Architecture: 7-1 Pattern
+// ─────────────────────────────────────────────────────────────────────────────
+// styles/
+// ├── main.scss            ← YOU ARE HERE
+// ├── abstracts/           ← Variables, mixins, functions (no CSS output)
+// ├── tailwind/            ← @import 'tailwindcss' + @theme token bridge
+// ├── themes/              ← :root and .dark CSS custom properties
+// ├── base/                ← Element resets, typography, scrollbar
+// ├── animations/          ← @keyframes definitions
+// ├── utilities/           ← Tailwind @utility classes + data-state animations
+// └── vendors/             ← Third-party overrides (@xyflow/react, etc.)
+//
+// Load order (dependency first):
+//  1. tailwind/setup — must be first (provides @theme, @layer, @utility)
+//  2. themes         — CSS custom properties consumed by everything else
+//  3. base           — element defaults that reference theme tokens
+//  4. animations     — @keyframes used by utilities and components
+//  5. utilities      — Tailwind @utility + HOC animation classes
+//  6. vendors        — Third-party overrides (come last to win specificity)
+//
+// NOTE: abstracts/ has NO CSS output — it's @use'd inside individual
+//       partials that need variables/mixins. Do NOT @use it here.
+// =============================================================================
+
+// 1. Design tokens — CSS custom properties (:root + .dark)
+@use 'themes';
+
+// 2. Base element styles
+@use 'base';
+
+// 3. Animation keyframes
+@use 'animations';
+
+// 4. Utility classes
+@use 'utilities';
+
+// 5. Vendor / third-party overrides
+@use 'vendors';

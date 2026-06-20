@@ -1,0 +1,30 @@
+# Extended pipeline: adds FactChecker and Editor stages between the standard four.
+# Use as a template when adding new agents to the pipeline.
+# Wire agents into src/pipeline/builder.py and src/pipeline/nodes.py to activate.
+
+stages:
+  - name: researcher
+    agent: researcher
+    after: __start__
+
+  - name: fact-checker
+    agent: fact-checker
+    after: researcher
+
+  - name: synthesizer
+    agent: synthesizer
+    after: fact-checker
+
+  - name: critic
+    agent: critic
+    after: synthesizer
+    on_quality_fail: regenerate_previous
+    retries: 2
+
+  - name: editor
+    agent: editor
+    after: critic_pass
+
+  - name: writer
+    agent: writer
+    after: editor

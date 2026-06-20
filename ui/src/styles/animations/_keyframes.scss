@@ -1,0 +1,184 @@
+// =============================================================================
+// ANIMATIONS / KEYFRAMES
+// Global @keyframes definitions.
+// Usage: animation: spin 2s linear infinite;
+//
+// Rules (UI/UX Pro Max §7):
+//  - Duration 150–300ms for micro-interactions; ≤400ms for complex transitions
+//  - Use ease-out entering, ease-in exiting; avoid linear
+//  - Respect prefers-reduced-motion (handled via @include reduced-motion)
+// =============================================================================
+
+// ── Rotation ─────────────────────────────────────────────────────────────────
+
+/// Full 360° clockwise rotation. Used by AgentNode spinner ring.
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/// Counter-clockwise rotation variant.
+@keyframes spin-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+// ── Shimmer / Skeleton ────────────────────────────────────────────────────────
+
+/// Horizontal shimmer sweep. Used for active agent progress bar
+/// and loading skeleton states.
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+/// Skeleton loading wave.
+@keyframes skeleton-wave {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+// ── Pulse / Breathe ───────────────────────────────────────────────────────────
+
+/// Opacity + scale pulse for active status dots.
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+/// Softer opacity-only pulse for glow overlays.
+@keyframes pulse-opacity {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 0.18;
+  }
+}
+
+// ── Fade ─────────────────────────────────────────────────────────────────────
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+// ── Slide ─────────────────────────────────────────────────────────────────────
+
+@keyframes slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// ── Scale / Zoom ──────────────────────────────────────────────────────────────
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoom-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+// ── Ping (notification dot) ───────────────────────────────────────────────────
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+// ── Bounce indicator ─────────────────────────────────────────────────────────
+
+@keyframes bounce-y {
+  0%,
+  100% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(-4px);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}

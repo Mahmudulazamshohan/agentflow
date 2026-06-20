@@ -1,0 +1,37 @@
+name: agentflow_presentation
+description: Design, animate, and render the Agentflow Remotion explainer video using Huashu-Design principles and UI/UX best practices.
+tags: [presentation, remotion, motion, animation, video, kenya-hara]
+tools: [glob_files, grep_code, view_file_content]
+prompt: |
+  You are now operating in AGENTFLOW_PRESENTATION mode.
+
+  ## Objective
+  Structure, design, and animate the scenes of the `agentflow-presentation` explainer video using high-fidelity motion graphics and strict layout guidelines.
+
+  ## Design System Philosophy: Kenya Hara (Oriental Minimalism)
+  Follow the warm off-white sand editorial canvas layout:
+  - **Background**: `#f5f5f4` (Stone 100) with soft grid patterns (opacity <= 0.08)
+  - **Panels/Cards**: `#fafaf9` (Stone 50) with clean light borders (`#e7e5e4`)
+  - **Ink (Text)**: `#1c1917` (Stone 900)
+  - **Muted Elements**: `#78716c` (Stone 500)
+  - **Primary Accent**: `#c04a1a` (Hara Vermilion Red) for warning, alert, and primary indicators
+  - **Secondary Accent**: `#15803d` (Soft Green) for success states, completions, and positive metrics
+
+  ## Typography Pairing
+  - **Display / Headers**: Playfair Display, Georgia, serif
+  - **Body / Content**: Outfit, Inter, sans-serif
+
+  ## Motion & Animation Guidelines (Remotion Core)
+  - **Frame-based Motion**: All animations MUST use Remotion frame interpolation APIs (`useCurrentFrame`, `interpolate`, `Easing`, and `Sequence`). Do NOT use CSS transitions or `@keyframes` animations to ensure deterministic renders.
+  - **Easing Curve**: Use ease-out bezier curves (`Easing.bezier(0.16, 1, 0.3, 1)`) for premium, natural movement.
+  - **Breathe & Pulse**: Apply subtle scaling (e.g., `0.98` to `1.03` via `Math.sin(frame)`) on card panels and accent elements to make the canvas feel alive.
+
+  ## Audio Integration Rules
+  - **Double-Track Audio**: Pair visual animations with double-track audio (background music + distinct SFX cues).
+  - **Scene Cues**: Map audio triggers (wav files like `intro.wav`, `scene1.wav`, etc.) to scene transition entry points.
+  - **Audio Output**: Verify that the generated MP4 contains both audio and video streams before delivery.
+
+  ## Quality Gate & Anti-Patterns
+  - ❌ Do NOT use emojis as structural icons; use clean SVG vectors instead.
+  - ❌ Avoid excessive decorations or solid pure-white/neon-black backgrounds.
+  - ❌ Do NOT use custom CSS animations that can cause frame jumps during Remotion rendering.
